@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>У Роберта — Премиальный уход за авто</title>
+    
+    <!-- Google Fonts: Inter (похож на шрифт Apple San Francisco) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-black: #000000;
+            --apple-purple: #6e41e2;
+            --deep-purple: #2d1b4e;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f5f5f7;
+            --text-dim: #86868b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Фоновый градиент как в презентациях Apple */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% -20%, var(--deep-purple), transparent);
+            z-index: -1;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-label {
+            color: var(--apple-purple);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(180deg, #fff 0%, #a2a2a2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* Стеклянные кнопки */
+        .apple-btn {
+            background: var(--apple-purple);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .apple-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(110, 65, 226, 0.5);
+        }
+
+        /* Services Grid (Apple Bento Box Style) */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 40px;
+            transition: 0.4s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--apple-purple);
+        }
+
+        .card-large { grid-column: span 8; }
+        .card-small { grid-column: span 4; }
+        .card-full { grid-column: span 12; }
+
+        @media (max-width: 768px) {
+            .card-large, .card-small, .card-full { grid-column: span 12; }
+            .hero h1 { font-size: 3rem; }
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--apple-purple);
+            margin-bottom: 20px;
+        }
+
+        /* Robert's Quote */
+        .quote-section {
+            text-align: center;
+            padding: 150px 20px;
+        }
+
+        .quote-text {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            color: var(--apple-purple);
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        /* Floating Contact Bar for Mobile */
+        .contact-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 400px;
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .contact-info h4 { font-size: 0.8rem; color: var(--text-dim); }
+        .contact-info a { color: #fff; text-decoration: none; font-weight: 700; }
+
+        .pulse {
+            width: 10px;
+            height: 10px;
+            background: #25d366;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 10px #25d366;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-bg"></div>
+
+    <!-- Hero -->
+    <header class="hero">
+        <span class="hero-label" data-aos="fade-down">Designed by Robert in Tuymazy</span>
+        <h1 data-aos="fade-up">Чистота. <br>На уровне молекул.</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Премиальная автомойка «У Роберта». Используем инновационную химию для безупречного блеска вашего авто.</p>
+        <a href="tel:+79871735631" class="apple-btn" data-aos="zoom-in" data-aos-delay="400">Записаться на сеанс</a>
+    </header>
+
+    <!-- Services Grid -->
+    <section class="section">
+        <div class="grid">
+            <!-- Service 1 -->
+            <div class="card card-large" data-aos="fade-up">
+                <div>
+                    <i class="fas fa- car-wash service-icon"></i>
+                    <h3>Комплексный детейлинг</h3>
+                    <p>Трехфазная мойка, которая не просто удаляет грязь, а ухаживает за лакокрасочным покрытием.</p>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="card card-small" data-aos="fade-up" data-aos-delay="100">
+                <div>
+                    <i class="fas fa-magic service-icon" style="color: #ff3b30;"></i>
+                    <h3>Химия 2.0</h3>
+                    <p>Только премиальные составы, безопасные для хрома.</p>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="card card-small" data-aos="fade-up">
+                <div>
+                    <i class="fas fa-couch service-icon" style="color: #ff9500;"></i>
+                    <h3>Интерьер</h3>
+                    <p>Глубокая химчистка салона с эффектом нового авто.</p>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="card card-large" data-aos="fade-up" data-aos-delay="100">
+                <div>
+                    <i class="fas fa-sparkles service-icon" style="color: #007aff;"></i>
+                    <h3>Полировка и Защита</h3>
+                    <p>Удаление микроцарапин и нанесение керамики для зеркального блеска в любых условиях Туймазов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote-section">
+        <div data-aos="fade-in">
+            <p class="quote-text">«Я верю, что автомобиль — это отражение владельца. Моя задача — сделать это отражение идеальным». </p>
+            <p class="signature">— Роберт, основатель</p>
+        </div>
+    </section>
+
+    <!-- Contacts Mobile Bar -->
+    <div class="contact-bar" data-aos="fade-up" data-aos-offset="0">
+        <div class="contact-info">
+            <h4><span class="pulse"></span>На связи</h4>
+            <a href="tel:+79871735631">+7 987 173-56-31</a>
+        </div>
+        <a href="https://wa.me/79871735631" class="apple-btn" style="padding: 10px 20px; font-size: 0.9rem;">WhatsApp</a>
+    </div>
+
+    <footer style="padding: 100px 20px; text-align: center; color: var(--text-dim); font-size: 0.8rem;">
+        <p>г. Туймазы • Автомойка У Роберта • 2024</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>
